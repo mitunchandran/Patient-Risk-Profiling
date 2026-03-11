@@ -1,7 +1,14 @@
-from pyspark.sql.functions import col
+from pyspark.sql import functions as F
 
 def preprocess(df):
-    df2 = df.fillna({'age': 0, 'bp': 0, 'cholesterol': 0, 'diabetes': 0, 'smoker': 0})
-    for c in ['age', 'bp', 'cholesterol', 'diabetes', 'smoker']:
-        df2 = df2.withColumn(c, col(c).cast('double'))
-    return df2
+
+    df = df.dropna()
+
+  
+    df = df.dropDuplicates()
+    if "age" in df.columns and df.select("age").first().age > 100:
+        df = df.withColumn("age", (F.col("age") / 365).cast("int"))
+    if "gender" in df.columns:
+        df = df.withColumn("gender", F.when(F.col("gender") == 2, 0).otherwise(F.col("gender")))
+
+    return df

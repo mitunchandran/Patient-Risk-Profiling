@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Risk Profiling</title>
+</head>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Risk Profiling</title>
+</head>
+<body>
+    
+  <p><a href="{{ url_for('show_dashboard') }}">📊 Go to Patient Dashboard (Analysis)</a></p>
+<h1>Patient Risk Profiling & Prediction</h1>
+
+</body>
+</html>
+<body>
+<h1>Patient Risk Profiling & Prediction</h1>
+
+<form action="/predict" method="POST">
+    Age: <input name="age" type="number" required><br>
+    Gender (0=F, 1=M): <input name="gender" type="number" min="0" max="1" required><br>
+    BP: <input name="bp" type="number" step="0.1" required><br>
+    Sugar: <input name="sugar" type="number" step="0.1" required><br>
+    Cholesterol: <input name="cholesterol" type="number" required><br>
+    Smoking (0=No, 1=Yes): <input name="smoking" type="number" min="0" max="1" required><br>
+    Heart Rate: <input name="heartrate" type="number" step="0.1" required><br>
+
+    <button type="submit">Predict Risk</button>
+</form>
+
+<hr>
+
+{% if result %}
+    <h2>Prediction Result: <span style="color: {% if result == 'High Risk' %}red{% else %}green{% endif %};">{{ result }}</span></h2>
+    <a href="{{ url_for('download', filename=pdf_filename) }}">Download Detailed Report (PDF)</a>
+{% endif %}
+
+</body>
+</html>
